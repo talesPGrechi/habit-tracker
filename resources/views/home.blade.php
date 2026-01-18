@@ -1,14 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
+<x-layout c>
+    <main class="py-10">
+        
+    </main>
     <h1 class="text-3xl font-bold underline">
         Hello
     </h1>
-</body>
-</html>
+    @auth
+        <p>
+            Bem vindo {{ auth()->user()->name }}!
+        </p>
+    @endauth
+</x-layout>
