@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 
 class LoginController extends Controller
 {
@@ -11,7 +12,7 @@ class LoginController extends Controller
         return view('login');
     }
 
-    function authenticate(Request $request) {
+    public function authenticate(Request $request) {
         
         $credentials = $request->validate([
             'email' => 'required|email',
@@ -21,11 +22,19 @@ class LoginController extends Controller
         if(Auth::attempt($credentials)){
             $request->session()->regenerate();
 
-            return redirect()->intended('/');
-        }else{
-            return back()->withErrors([
-                'email'=> 'Credenciais Inválidas'
-            ]);
+            return redirect()->intended(route('site.dashboard'));
         }
+        
+        return back()->withErrors([
+            'email'=> 'Credenciais Inválidas'
+        ]);
+        
+    }
+
+    public function logout(Request $request): RedirectResponse {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect(route('site.index'));
     }
 }
