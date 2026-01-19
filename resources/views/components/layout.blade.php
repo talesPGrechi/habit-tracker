@@ -8,7 +8,7 @@
 </head>
 <body class="bg-[#FFEDD6]">
     <x-header/>
-    {{ $slot }}
+        {{ $slot }}
     <x-footer/>
 </body>
 </html>

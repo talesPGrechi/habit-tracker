@@ -1,4 +1,4 @@
-<x-layout c>
+<x-layout >
     <main class="py-10">
         
     </main>
@@ -6,4 +6,5 @@
         dashboard
     </h1>
     
+    <p>Bem vindo(a), {{ auth()->user()->name }}!</p>
 </x-layout>

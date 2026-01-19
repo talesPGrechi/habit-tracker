@@ -1,8 +1,8 @@
-<header class="bg-white border-bottom border-b-2 flex items-center justify-between p-4">
-    <div class="">LOGO</div>
+<header class="bg-white border-b-2 flex items-center justify-between p-4">
+    <div class="">Logo</div>
 
     <div class="">
-        GITHUB
+        Github
 
         @auth
             <form class="inline" action="{{ route('auth.logout') }}" method="post">
