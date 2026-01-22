@@ -2,11 +2,19 @@
     <main class="py-10">
         
     </main>
-    <h1 class="text-3xl font-bold underline">
+    <h1 class="font-bold text-4xl text-center">
         dashboard
     </h1>
     
-    <p>Bem vindo(a), {{ auth()->user()->name }}!</p>
+    <a href="{{ route('habit.create') }}" class="p-2 border-2 bg-white font-bold"> Cadastrar Hábito</a>
+
+    @session('success')
+        <div class="flex mt-5">
+            <p class="bg-green-100 border-2 border-green-400 text-green-700 p-3 mb-4">
+                {{ session('success') }}
+            </p>
+        </div>
+    @endsession
 
     <div>
         <h2 class="text-xl mt-4">Listagem dos Hábitos</h2>
@@ -21,7 +29,7 @@
                 </li>    
             @empty
             <p> Ainda não tem nenhum hábito cadastrado </p>
-            <a href="/habito/cadastrar" class="bg-white p-2 border-2">Cadastre um novo hábito</a>
+            <a href="{{ route('habit.create') }}" class="bg-white p-2 border-2">Cadastre um novo hábito</a>
             @endforelse
             
         </ul>
