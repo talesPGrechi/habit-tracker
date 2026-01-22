@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\HabitLog;
+use Illuminate\View\View;
 
 class SiteController extends Controller
 {
-    public function index() {
-        $name = 'fulano';
-        $habits = ['ler', 'correr', 'estudar', 'viajar'];
-
-        return view('home',compact('name','habits'));
+    public function index():View {
+        return view('home');
     }
 
-    public function dashboard() {
-        return view("dashboard");
+    public function dashboard():View {
+        $habits = auth()->user()->habits;
+        $a = HabitLog::where('habit_id','=',$habits[0]->id)->get();
+        return view("dashboard",compact('habits'));
     }
 }

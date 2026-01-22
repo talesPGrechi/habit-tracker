@@ -20,7 +20,7 @@ class Habit extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function habitsLogs():HasMany {
-        return $this->hasMany(HabitLog::class);
+    public function habitLogs():HasMany {
+        return $this->hasMany(HabitLog::class,'habit_id');
     }
 }
