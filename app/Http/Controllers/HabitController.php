@@ -85,4 +85,9 @@ class HabitController extends Controller
 
         return redirect()->route('habits.index')->with('success','Hábito removido com sucesso!');
     }
+
+    public function settings(){
+        $habits = auth()->guard()->user()->habits;
+        return view('habits.settings',compact('habits'));
+    }
 }

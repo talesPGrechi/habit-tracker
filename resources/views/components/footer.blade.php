@@ -1,6 +1,7 @@
 <footer class="bg-white border-t-2 p-4">
     <p class="text-center">
-        Criado por Tales Grechi. Código fonte disponível no <a href="">Github</a>
+        Criado por <a href="#" target="_blank" class="underline hover:text-habit-orange">Tales Grechi</a>. 
+        Código fonte disponível no <a href="#" target="_blank" class="underline hover:text-habit-orange">Github</a>
     </p>
 </footer>
 
