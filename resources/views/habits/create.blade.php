@@ -1,6 +1,6 @@
 <x-layout>
 	<main class="py-10">
-		<h1>Cadastrar</h1>
+		<h1>Cadastrar Hábito</h1>
 
 		<section class="bg-white max-w-[600px] mx-auto p-10 pb-6 border-2 mt-4">
 			<form action="{{ route('habit.store') }}" method="POST">

@@ -52,15 +52,21 @@ class HabitController extends Controller
      */
     public function edit(Habit $habit)
     {
-        //
+        return view('habits.edit',compact('habit'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Habit $habit)
+    public function update(HabitRequest $request, Habit $habit)
     {
-        //
+        if($habit->user_id !== auth()->guard()->user()->id){
+            abort('403','Sem autorização para deletar esse hábito');
+        }
+
+        $habit->update($request->all());
+
+        return redirect()->route('site.dashboard')->with('success','Hábito editado com sucesso!');
     }
 
     /**
