@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\HabitRequest;
 use App\Models\Habit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class HabitController extends Controller
 {
@@ -31,7 +32,9 @@ class HabitController extends Controller
     {
         $validated = $request->validated();
 
-        auth()->user()->habits()->create($validated);
+        Auth::user()->habits()->create($validated);
+        auth()->guard()->user();
+        
 
         return redirect()->route('site.dashboard')->with('success', 'Hábito criado com sucesso!');
     }
@@ -65,6 +68,13 @@ class HabitController extends Controller
      */
     public function destroy(Habit $habit)
     {
-        //
+        // dd($habit->user_id, auth()->guard()->user()->id, $habit->user_id !== auth()->guard()->user());
+        if($habit->user_id !== auth()->guard()->user()->id){
+            abort('403','Sem autorização para deletar esse hábito');
+        }
+
+        $habit->delete();
+
+        return redirect()->route('site.dashboard')->with('success','Hábito removido com sucesso!');
     }
 }

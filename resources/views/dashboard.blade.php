@@ -24,6 +24,14 @@
                     <div class="flex gap-2 items-center">
                         <p class="font-bold text-xl"> - {{ $item->name }}</p>
                         <p class="font-bold text-xl"> [{{ $item->habitLogs == null ? 0 : $item->habitLogs->count() }}]</p>
+                        
+                        <form action="{{ route('habit.destroy',[$item]) }}" method="POST">
+                            @csrf
+                            @method("DELETE")
+                            <button class="bg-red-500 text-white p-1 hover:opacity-50 cursor-pointer">
+                                <x-icons.trash/>
+                            </button>
+                        </form>
                     </div>
                     
                 </li>    
