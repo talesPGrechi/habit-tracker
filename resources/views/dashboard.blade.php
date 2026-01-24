@@ -17,12 +17,19 @@
 		<div>
 			<h2 class="text-lg mt-8 mb-2">{{ date('d/m/Y') }}</h2>
 			<ul class="flex flex-col gap-2">
-				@forelse ($habits as $item)
+				@forelse ($habits as $key => $item)
+                
 					<li class="habit-shadow-lg p-2 bg-[#FFDAAC]">
-						<div class="flex gap-2 items-center">
-                            <input type="checkbox" name="" id="" class="w-5 h-5 {{ $item->is_completed ? 'checked' : '' }} disabled">
+						<form action="{{ route('habits.toggle',$item) }}" method="POST" id="form-{{ $key }}" class="flex gap-2 items-center">
+                            @csrf
+                            <input  type="checkbox" 
+                                    name="" 
+                                    id="" 
+                                    class="w-5 h-5" {{ $item->is_completed ? 'checked' : '' }} 
+                                    {{ $item->wasCompletedToday() ? 'checked' : '' }}
+                                    onchange="document.getElementById('form-{{ $key }}').submit()">
 							<p class="font-bold text-lg"> {{ $item->name }}</p>
-						</div>
+						</form>
 					</li>
 				@empty
 					<p> Ainda não tem nenhum hábito cadastrado </p>

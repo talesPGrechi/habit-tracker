@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\HabitRequest;
 use App\Models\Habit;
-use Illuminate\Http\Request;
+use App\Models\HabitLog;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class HabitController extends Controller
@@ -14,7 +15,7 @@ class HabitController extends Controller
      */
     public function index()
     {
-        $habits = auth()->guard()->user()->habits;
+        $habits = Auth::user()->habits()->with('habitLogs')->get();
         
         return view("dashboard",compact('habits'));
     }
@@ -35,7 +36,7 @@ class HabitController extends Controller
         $validated = $request->validated();
 
         Auth::user()->habits()->create($validated);
-        auth()->guard()->user();
+        Auth::user();
         
 
         return redirect()->route('habits.index')->with('success', 'Hábito criado com sucesso!');
@@ -62,7 +63,7 @@ class HabitController extends Controller
      */
     public function update(HabitRequest $request, Habit $habit)
     {
-        if($habit->user_id !== auth()->guard()->user()->id){
+        if($habit->user_id !== Auth::user()->id){
             abort('403','Sem autorização para deletar esse hábito');
         }
 
@@ -76,8 +77,8 @@ class HabitController extends Controller
      */
     public function destroy(Habit $habit)
     {
-        // dd($habit->user_id, auth()->guard()->user()->id, $habit->user_id !== auth()->guard()->user());
-        if($habit->user_id !== auth()->guard()->user()->id){
+        // dd($habit->user_id, Auth::user()->id, $habit->user_id !== Auth::user());
+        if($habit->user_id !== Auth::user()->id){
             abort('403','Sem autorização para deletar esse hábito');
         }
 
@@ -87,7 +88,33 @@ class HabitController extends Controller
     }
 
     public function settings(){
-        $habits = auth()->guard()->user()->habits;
+        $habits = Auth::user()->habits;
         return view('habits.settings',compact('habits'));
     }
+
+    public function toggle(Habit $habit){
+        if($habit->user_id !== Auth::user()->id){
+            abort('403','Sem autorização para deletar esse hábito');
+        }
+
+        $today = Carbon::today()->toDateString();
+
+        $log = HabitLog::query()->where('habit_id','=', $habit->id)->where('completed_at','=',$today)->first();
+
+        if($log){ 
+            $log->delete();
+            $message= "Hábito desmarcado.";
+        } else{
+            HabitLog::create([
+                'user_id'=>Auth::user()->id,
+                'habit_id' => $habit->id,
+                'completed_at' => $today,
+            ]);
+            $message= "Hábito concluído!";
+
+        }
+
+        return redirect()->route('habits.index',)->with('success',$message);
+    }
+    
 }

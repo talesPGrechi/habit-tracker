@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,5 +23,12 @@ class Habit extends Model
 
     public function habitLogs():HasMany {
         return $this->hasMany(HabitLog::class,'habit_id');
+    }
+
+    public function wasCompletedToday(): bool
+    {
+        return $this->habitLogs
+                ->where('completed_at', Carbon::today()->toDateString())
+                ->isNotEmpty();
     }
 }
