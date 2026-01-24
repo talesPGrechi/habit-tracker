@@ -6,10 +6,14 @@ use App\Http\Requests\HabitRequest;
 use App\Models\Habit;
 use App\Models\HabitLog;
 use Carbon\Carbon;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
 
 class HabitController extends Controller
 {
+
+    use AuthorizesRequests;
+
     /**
      * Display a listing of the resource.
      */
@@ -55,6 +59,8 @@ class HabitController extends Controller
      */
     public function edit(Habit $habit)
     {
+        $this->authorize('update',$habit);
+
         return view('habits.edit',compact('habit'));
     }
 
@@ -63,9 +69,7 @@ class HabitController extends Controller
      */
     public function update(HabitRequest $request, Habit $habit)
     {
-        if($habit->user_id !== Auth::user()->id){
-            abort('403','Sem autorização para deletar esse hábito');
-        }
+        $this->authorize('update',$habit);
 
         $habit->update($request->all());
 
@@ -77,10 +81,7 @@ class HabitController extends Controller
      */
     public function destroy(Habit $habit)
     {
-        // dd($habit->user_id, Auth::user()->id, $habit->user_id !== Auth::user());
-        if($habit->user_id !== Auth::user()->id){
-            abort('403','Sem autorização para deletar esse hábito');
-        }
+        $this->authorize('delete',$habit);
 
         $habit->delete();
 
@@ -93,9 +94,8 @@ class HabitController extends Controller
     }
 
     public function toggle(Habit $habit){
-        if($habit->user_id !== Auth::user()->id){
-            abort('403','Sem autorização para deletar esse hábito');
-        }
+        
+        $this->authorize('toggle',$habit);
 
         $today = Carbon::today()->toDateString();
 
