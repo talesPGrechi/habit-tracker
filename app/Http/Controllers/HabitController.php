@@ -14,7 +14,9 @@ class HabitController extends Controller
      */
     public function index()
     {
-        //
+        $habits = auth()->guard()->user()->habits;
+        
+        return view("dashboard",compact('habits'));
     }
 
     /**
@@ -36,7 +38,7 @@ class HabitController extends Controller
         auth()->guard()->user();
         
 
-        return redirect()->route('site.dashboard')->with('success', 'Hábito criado com sucesso!');
+        return redirect()->route('habits.index')->with('success', 'Hábito criado com sucesso!');
     }
 
     /**
@@ -66,7 +68,7 @@ class HabitController extends Controller
 
         $habit->update($request->all());
 
-        return redirect()->route('site.dashboard')->with('success','Hábito editado com sucesso!');
+        return redirect()->route('habits.index')->with('success','Hábito editado com sucesso!');
     }
 
     /**
@@ -81,6 +83,6 @@ class HabitController extends Controller
 
         $habit->delete();
 
-        return redirect()->route('site.dashboard')->with('success','Hábito removido com sucesso!');
+        return redirect()->route('habits.index')->with('success','Hábito removido com sucesso!');
     }
 }

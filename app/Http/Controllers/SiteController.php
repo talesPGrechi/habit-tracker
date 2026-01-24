@@ -11,9 +11,5 @@ class SiteController extends Controller
         return view('home');
     }
 
-    public function dashboard():View {
-        $habits = auth()->user()->habits;
-        $a = HabitLog::where('habit_id','=',$habits[0]->id)->get();
-        return view("dashboard",compact('habits'));
-    }
+    
 }
