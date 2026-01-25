@@ -1,14 +1,17 @@
 <x-layout>
-	<main class="max-w-5xl mx-auto py-10 min-h-[calc(100vh-160px)] px-4">
+	<main class="max-w-5xl mx-auto py-10 px-4 min-h-[80vh] w-full">
 
 		<x-navbar />
 
 
-		<div>
-            
-
-			<h2 class="text-lg mt-8 mb-2">{{ date('d/m/Y') }}</h2>
-			<ul class="flex flex-col gap-2">
+		<div class="flex flex-col gap-4 items-start">
+        
+            <x-title>
+                {{ \Carbon\Carbon::now()->locale('pt_BR')->translatedFormat('l, d \d\e F') }}
+            </x-title>
+			
+			
+            <ul class="flex flex-col gap-2 w-full">
 				@forelse ($habits as $key => $item)
 					<li class="habit-shadow-lg p-2 bg-[#FFDAAC]">
 						<form action="{{ route('habits.toggle', $item) }}" method="POST" id="form-{{ $key }}" class="flex gap-2 items-center">
@@ -23,6 +26,8 @@
 				@endforelse
 
 			</ul>
+
+            <a href="{{ route('habits.create') }}" class="p-2 habit-shadow-lg bg-habit-orange">+ Adicionar</a>
 		</div>
 	</main>
 </x-layout>

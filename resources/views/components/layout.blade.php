@@ -11,7 +11,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#FFEDD6] font-mono relative">
+<body class="font-mono relative habit-bg min-h-screen flex flex-col justify-between">
     
     <x-header/>
     
