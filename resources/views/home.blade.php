@@ -1,8 +1,8 @@
-<x-layout c>
+<x-layout>
     <main class="py-10">
-        <h1 class="text-3xl font-bold underline">
-        Hello
-    </h1>
+        <h1>
+            Veja seus hábitos ganhando vida!
+        </h1>
     @auth
         <p>
             Bem vindo {{ auth()->user()->name }}!
