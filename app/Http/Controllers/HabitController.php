@@ -85,7 +85,7 @@ class HabitController extends Controller
 
         $habit->delete();
 
-        return redirect()->route('habits.index')->with('success','Hábito removido com sucesso!');
+        return redirect()->route('habits.index')->with('error','Hábito removido com sucesso!');
     }
 
     public function settings(){
@@ -104,6 +104,7 @@ class HabitController extends Controller
         if($log){ 
             $log->delete();
             $message= "Hábito desmarcado.";
+            $alert = 'warning';
         } else{
             HabitLog::create([
                 'user_id'=>Auth::user()->id,
@@ -111,10 +112,11 @@ class HabitController extends Controller
                 'completed_at' => $today,
             ]);
             $message= "Hábito concluído!";
+            $alert = 'success';
 
         }
 
-        return redirect()->route('habits.index',)->with('success',$message);
+        return redirect()->route('habits.index',)->with($alert, $message);
     }
 
     public function history(?int $year = null){

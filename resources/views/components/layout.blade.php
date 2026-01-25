@@ -11,13 +11,17 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#FFEDD6] font-mono">
+<body class="bg-[#FFEDD6] font-mono relative">
     
     <x-header/>
     
     {{ $slot }}
     
     <x-footer/>
+
+     <x-toast/>
+
+     <script type="module" src="{{ Vite::asset('resources/js/app.js') }}"></script>
 
 </body>
 </html>

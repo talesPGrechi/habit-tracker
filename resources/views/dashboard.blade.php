@@ -3,13 +3,6 @@
 
 		<x-navbar />
 
-		@session('success')
-			<div class="flex mt-5">
-				<p class="bg-green-100 border-2 border-green-400 text-green-700 p-3 mb-4">
-					{{ session('success') }}
-				</p>
-			</div>
-		@endsession
 
 		<div>
             
